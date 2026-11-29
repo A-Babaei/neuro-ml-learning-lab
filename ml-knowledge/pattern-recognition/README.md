@@ -5,7 +5,8 @@ Pattern recognition uses measured features to assign labels, discover groups, an
 ## Categories and projects
 
 - [Clustering](clustering/README.md): unsupervised grouping. Start with [K-means clustering](clustering/k-means/README.md), which includes MATLAB and Python implementations, a generated example, the original course script, the supplied notes, and the saved figures.
-- [Classification](classification/README.md): supervised prediction of class labels. Start with [weighted K-nearest neighbors](classification/weighted-knn/README.md), with MATLAB and Python implementations and a self-contained generated example.
+- [Classification](classification/README.md): supervised prediction of class labels. Start with [weighted K-nearest neighbors](classification/weighted-knn/README.md) and [support vector machines](classification/svm/README.md), with MATLAB and Python implementations.
+- [Support vector regression](regression/svr/README.md): epsilon-SVR library and quadratic-programming implementations, including the supplied university materials.
 
 ## Core subjects
 
@@ -39,3 +40,4 @@ Each method lives in its own subdirectory. Keep the explanatory README close to 
 ## Connections
 
 Biomedical signal processing supplies features and data for many recognition tasks. ICA and other blind source separation methods can provide representations for later clustering or classification. Neural networks are one family of learned models; compare them with simpler baselines before drawing conclusions.
+
