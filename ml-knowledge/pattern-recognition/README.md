@@ -5,7 +5,7 @@ Pattern recognition uses measured features to assign labels, discover groups, an
 ## Categories and projects
 
 - [Clustering](clustering/README.md): unsupervised grouping. Start with [K-means clustering](clustering/k-means/README.md), which includes MATLAB and Python implementations, a generated example, the original course script, the supplied notes, and the saved figures.
-- [Classification](classification/README.md): supervised prediction of class labels. Start with [weighted K-nearest neighbors](classification/weighted-knn/README.md) and [support vector machines](classification/svm/README.md), with MATLAB and Python implementations.
+- [Classification](classification/README.md): supervised prediction of class labels. Start with [weighted K-nearest neighbors](classification/weighted-knn/README.md), [support vector machines](classification/svm/README.md), and [Naive Bayes](classification/naive-bayes/README.md), with MATLAB and Python implementations.
 - [Support vector regression](regression/svr/README.md): epsilon-SVR library and quadratic-programming implementations, including the supplied university materials.
 
 ## Core subjects
