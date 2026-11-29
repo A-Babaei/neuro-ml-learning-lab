@@ -4,7 +4,7 @@ Classification learns a mapping from labeled examples to class labels for new ob
 
 ## Methods
 
-- [Weighted K-nearest neighbors](weighted-knn/README.md): a non-parametric classifier that combines labels from nearby training observations using distance-dependent votes.
+- [K-nearest neighbors](weighted-knn/README.md): compare plain KNN, weighted KNN (WKNN), and distance-weighted KNN (DWKNN), including mathematical formulations and MATLAB/Python implementations.
 
 ## Suggested workflow
 
