@@ -84,7 +84,7 @@ $$
 \log p(x\mid C_k)=-\tfrac12\left[d\log(2\pi)+\log|\Sigma_k|+(x-\mu_k)^T\Sigma_k^{-1}(x-\mu_k)\right].
 $$
 
-This allows within-class feature correlations, but estimates \(d(d+1)/2\) covariance terms per class, needs more data, and can be unstable when covariance is singular. A diagonal covariance gives Gaussian NB. Shrinkage or regularization can stabilize the full-covariance model.
+This allows within-class feature correlations, but estimates $d(d+1)/2$ covariance terms per class, needs more data, and can be unstable when covariance is singular. A diagonal covariance gives Gaussian NB. Shrinkage or regularization can stabilize the full-covariance model.
 
 ## Variants, modifications, and optimization
 
