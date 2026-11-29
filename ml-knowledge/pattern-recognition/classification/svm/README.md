@@ -4,37 +4,45 @@ This section introduces maximum-margin classification, shows library-based and f
 
 ## Mathematical formulation
 
-Given labeled examples \((x_i,y_i)\), where \(x_i\in\mathbb{R}^d\) and \(y_i\in\{-1,+1\}\), a linear decision boundary is \(f(x)=w^\top x+b\). Predictions are \(\hat y=\operatorname{sign}(f(x))\). The geometric margin is inversely proportional to \(\|w\|_2\); maximizing it is equivalent to minimizing the weight norm.
+Given labeled examples $(x_i,y_i)$, where $x_i\in\mathbb{R}^d$ and $y_i\in\{-1,+1\}$, a linear decision boundary is $f(x)=w^\top x+b$. Predictions are $\hat y=\operatorname{sign}(f(x))$. The geometric margin is inversely proportional to $\|w\|_2$; maximizing it is equivalent to minimizing the weight norm.
 
 ### Hard-margin SVM
 
 For perfectly separable training data:
 
-$$\min_{w,b}\;\frac12\|w\|_2^2 \quad\text{subject to}\quad y_i(w^\top x_i+b)\ge 1,\;i=1,\ldots,n. $$
+$
+\min_{w,b}\;\frac12\|w\|_2^2 \quad\text{subject to}\quad y_i(w^\top x_i+b)\ge 1,\;i=1,\ldots,n. 
+$
 
 ### Soft-margin C-SVC
 
-For nonseparable data, introduce slack \(\xi_i\ge0\):
+For nonseparable data, introduce slack $\xi_i\ge0$:
 
-$$\min_{w,b,\xi}\;\frac12\|w\|_2^2+C\sum_{i=1}^n\xi_i\quad\text{subject to}\quad y_i(w^\top x_i+b)\ge1-\xi_i. $$
+$
+\min_{w,b,\xi}\;\frac12\|w\|_2^2+C\sum_{i=1}^n\xi_i\quad\text{subject to}\quad y_i(w^\top x_i+b)\ge1-\xi_i. 
+$
 
-Eliminating the slack gives hinge-loss minimization. This repository's from-scratch implementation minimizes the mean-loss form \(\frac12\|w\|^2+C\,n^{-1}\sum_i\max(0,1-y_i(w^\top x_i+b))\). Its `C` convention follows that displayed objective; compare parameter scales carefully with software libraries whose objective normalizes loss differently.
+Eliminating the slack gives hinge-loss minimization. This repository's from-scratch implementation minimizes the mean-loss form $\frac12\|w\|^2+C\,n^{-1}\sum_i\max(0,1-y_i(w^\top x_i+b))$. Its `C` convention follows that displayed objective; compare parameter scales carefully with software libraries whose objective normalizes loss differently.
 
 The dual formulation is:
 
-$$\max_{\alpha}\;\sum_i\alpha_i-\frac12\sum_i\sum_j\alpha_i\alpha_jy_iy_jK(x_i,x_j)$$
-$$\text{subject to}\quad 0\le\alpha_i\le C,\quad\sum_i\alpha_i y_i=0. $$
+$
+\max_{\alpha}\;\sum_i\alpha_i-\frac12\sum_i\sum_j\alpha_i\alpha_jy_iy_jK(x_i,x_j)
+$
+$
+\text{subject to}\quad 0\le\alpha_i\le C,\quad\sum_i\alpha_i y_i=0. 
+$
 
-Only examples with nonzero dual coefficients are support vectors. For a kernel model, \(f(x)=\sum_i\alpha_i y_iK(x_i,x)+b\). A kernel is valid when it is a positive-semidefinite similarity function; it corresponds to an inner product in an implicit feature space.
+Only examples with nonzero dual coefficients are support vectors. For a kernel model, $f(x)=\sum_i\alpha_i y_iK(x_i,x)+b$. A kernel is valid when it is a positive-semidefinite similarity function; it corresponds to an inner product in an implicit feature space.
 
 ### Common kernels
 
 | Kernel | Formula | Main parameters |
 |---|---|---|
-| Linear | \(K(x,z)=x^\top z\) | `C` |
-| Polynomial | \(K(x,z)=(\gamma x^\top z+r)^p\) | degree \(p\), \(\gamma\), offset \(r\), `C` |
-| RBF / Gaussian | \(K(x,z)=\exp(-\gamma\|x-z\|^2)\) | \(\gamma\), `C` |
-| Sigmoid | \(K(x,z)=\tanh(\gamma x^\top z+r)\) | \(\gamma\), \(r\), `C`; not positive semidefinite for every setting |
+| Linear | $K(x,z)=x^\top z$ | `C` |
+| Polynomial | $K(x,z)=(\gamma x^\top z+r)^p$ | degree $p$, $\gamma$, offset $r$, `C` |
+| RBF / Gaussian | $K(x,z)=\exp(-\gamma\|x-z\|^2)$ | $\gamma$, `C` |
+| Sigmoid | $K(x,z)=\tanh(\gamma x^\top z+r)$ | $\gamma$, $r$, `C`; not positive semidefinite for every setting |
 
 Large `C` penalizes margin violations strongly and can fit training data more tightly. Large RBF `gamma` gives each example a narrower influence region. Tune them jointly using training-only cross-validation.
 
@@ -98,9 +106,9 @@ manual = linear_svm_from_scratch(Xtrain, ytrain, 1, 0.01, 2000, 42);
 | C-SVC | Standard binary or multiclass classification | `fitcsvm` (binary); `SVC` (multiclass one-vs-one) |
 | Linear SVM | High-dimensional sparse features or large sample counts | `fitclinear`; `LinearSVC` or `SGDClassifier(loss="hinge")` |
 | Kernel SVM | Nonlinear decision boundaries | Gaussian/RBF, polynomial, or carefully selected custom kernel |
-| Nu-SVC | Parameterize support-vector/error fraction via \(\nu\) | `fitcsvm` options; `NuSVC` |
+| Nu-SVC | Parameterize support-vector/error fraction via $\nu$ | `fitcsvm` options; `NuSVC` |
 | One-class SVM | Novelty detection from representative normal data | `fitcsvm` one-class mode; `OneClassSVM` |
-| Class-weighted SVM | Unequal class costs or imbalanced labels | class weights change per-class penalty \(C_j\) |
+| Class-weighted SVM | Unequal class costs or imbalanced labels | class weights change per-class penalty $C_j$ |
 | Sample-weighted SVM | Unequal example reliability/cost | per-sample weight modifies each example's penalty |
 | Calibrated SVM | Probability estimates for decision support | calibrate on held-out/CV training predictions; raw margins are not probabilities |
 | Approximate kernel SVM | Scale nonlinear models to larger datasets | Nyström or random Fourier features followed by linear SVM |
