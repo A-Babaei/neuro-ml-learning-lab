@@ -1,81 +1,144 @@
 # K-means Clustering
 
-This project documents and extends the supplied university K-means example. It contains runnable MATLAB and Python implementations, the original MATLAB script and Word notes, the MATLAB figure, and the supplied PNG result.
+This project teaches **K-means clustering** in two complementary ways, in MATLAB and Python:
 
-## What it does
+1. **Use the established library function**: MATLAB `kmeans` or scikit-learn `KMeans`, with K-means++ initialization and repeated starts.
+2. **Study a complete implementation**: a self-contained Lloyd algorithm written from scratch. It includes initialization, distance calculations, assignment, centroid updates, empty-cluster handling, stopping, and diagnostics.
 
-K-means partitions `N` numeric observations with `D` features into `K` clusters. It alternates between assigning each observation to its nearest centroid and replacing each centroid with the mean of its assigned observations. It minimizes the within-cluster sum of squared Euclidean distances (inertia), but can converge to a local optimum.
+It also preserves the supplied university materials and includes reproducible examples.
 
-For observations `x_i`, assignments `z_i`, and centroids `mu_k`, its objective is:
+## Mathematical formulation
 
-`J = sum_i ||x_i - mu_(z_i)||^2`.
+Let the dataset be \(X=\{x_1,\ldots,x_N\}\), with \(x_i\in\mathbb{R}^D\), and choose \(K\) clusters. K-means jointly selects centroids \(\mu_1,\ldots,\mu_K\) and assignments \(z_i\in\{1,\ldots,K\}\) to minimize the within-cluster sum of squared errors (also called inertia):
 
-The sample in the supplied script combines three 2-D Gaussian clouds, with 100 points near each of `[2, 2]`, `[-2, -2]`, and `[2, -2]`, then requests `K = 3`. The saved plot shows points colored by their learned cluster and black crosses for the centroids. Colors and numeric cluster IDs are arbitrary; they do not encode known labels.
+$$
+\min_{\mu_1,\ldots,\mu_K,\;z_1,\ldots,z_N}
+J = \sum_{i=1}^{N}\left\|x_i-\mu_{z_i}\right\|_2^2.
+$$
 
-![Supplied K-means clustering result](assets/k-means-result.png)
+Equivalently, using binary membership indicators \(r_{ik}\in\{0,1\}\), where \(r_{ik}=1\) means observation \(i\) belongs to cluster \(k\):
+
+$$
+J = \sum_{i=1}^{N}\sum_{k=1}^{K} r_{ik}\left\|x_i-\mu_k\right\|_2^2,
+\qquad \sum_{k=1}^{K}r_{ik}=1.
+$$
+
+The exact joint optimization is combinatorial. Lloyd's algorithm alternates two easier minimizations:
+
+**1. Assignment step.** With centroids fixed, assign each observation to its closest centroid:
+
+$$
+z_i^{(t+1)}=\arg\min_{k\in\{1,\ldots,K\}}\left\|x_i-\mu_k^{(t)}\right\|_2^2.
+$$
+
+**2. Update step.** With assignments fixed, minimize the objective with respect to each centroid. For cluster \(C_k=\{i:z_i=k\}\), set the derivative of the squared-error sum to zero:
+
+$$
+\frac{\partial}{\partial\mu_k}\sum_{i\in C_k}\|x_i-\mu_k\|_2^2
+=2\sum_{i\in C_k}(\mu_k-x_i)=0
+\quad\Longrightarrow\quad
+\mu_k^{(t+1)}=\frac{1}{|C_k|}\sum_{i\in C_k}x_i.
+$$
+
+Each assignment/update step does not increase inertia. The algorithm stops when centroid movement is small, labels no longer change, or the iteration limit is reached. It converges to a local optimum, not necessarily the global optimum. Empty clusters have no mean; this repository's from-scratch functions re-seed them at a poorly represented observation.
+
+### K-means++ initialization
+
+The library versions use K-means++ initialization. Choose the first center from the observations, then choose each later center with probability proportional to its squared distance from the nearest already chosen center:
+
+$$
+\Pr(x_i\text{ is next})=\frac{D(x_i)^2}{\sum_j D(x_j)^2},
+\qquad D(x_i)=\min_{\mu\in M}\|x_i-\mu\|_2.
+$$
+
+This spreads initial centers and often improves results. Multiple independent starts are still useful because K-means can reach different local minima.
 
 ## Contents
 
 | Path | Purpose |
 | --- | --- |
-| `matlab/kmeans_clustering.m` | Self-contained Lloyd K-means function (MATLAB, no toolbox required) |
-| `matlab/run_kmeans_demo.m` | Reproducible three-cloud example and plot |
-| `python/kmeans_clustering.py` | NumPy implementation with the same algorithm and outputs |
-| `python/run_kmeans_demo.py` | Reproducible example and plot |
+| `matlab/kmeans_library.m` | MATLAB Statistics and Machine Learning Toolbox `kmeans` wrapper; K-means++ and multiple replicates |
+| `matlab/kmeans_clustering.m` | Complete Lloyd K-means implementation, written from scratch; no toolbox needed |
+| `matlab/run_kmeans_demo.m` | Reproducible example and plot comparing library and from-scratch approaches |
+| `python/kmeans_library.py` | scikit-learn `KMeans` wrapper; K-means++ and multiple restarts |
+| `python/kmeans_clustering.py` | Complete Lloyd K-means implementation, written from scratch; NumPy only |
+| `python/run_kmeans_demo.py` | Reproducible example and plot comparing both approaches |
 | `assets/k-means-result.png` | Supplied rendered result |
-| `references/K_Mean_original.m` | Original supplied script, preserved unchanged |
-| `references/K-mean.docx` | Original supplied notes, preserved unchanged |
-| `references/k-mean.fig` | Original MATLAB figure, preserved unchanged; open in MATLAB |
+| `references/K_Mean_original.m` | Original supplied MATLAB script, preserved unchanged |
+| `references/K-mean.docx` | Original supplied notes |
+| `references/k-mean.fig` | Original MATLAB figure; open it in MATLAB |
 
 ## Run it
 
-### MATLAB
+### MATLAB library version
 
-Open MATLAB in `matlab/` and run:
+Requires the Statistics and Machine Learning Toolbox. From the `matlab/` directory:
 
 ```matlab
-run_kmeans_demo
+[labels, centers, info] = kmeans_library(X, 3, 300, 10, 42);
 ```
 
-The demo fixes the random seed so the generated sample is repeatable. `kmeans_clustering(X, K, maxIters, tol, seed)` accepts an `N`-by-`D` numeric matrix and returns one-based cluster IDs, a `K`-by-`D` centroid matrix, and diagnostics.
+The wrapper calls MATLAB's built-in `kmeans` with K-means++ initialization and 10 replicates. Labels are one-based. MATLAB's function returns inertia and cluster sizes through the wrapper; it does not expose the selected replicate's iteration count or convergence flag through this interface.
 
-### Python
+### MATLAB from-scratch version
 
-Python 3.9 or newer and NumPy are required. From `python/`:
+No toolbox required. The same input/output convention applies:
+
+```matlab
+[labels, centers, info] = kmeans_clustering(X, 3, 300, 1e-6, 42);
+```
+
+This implementation uses distinct data points for random initialization and re-seeds empty clusters. It returns iteration count, convergence status, inertia, and cluster sizes.
+
+### Python library version
+
+Requires Python 3.9+, NumPy, and scikit-learn. Matplotlib is needed only for the plot:
 
 ```bash
-python -m pip install numpy matplotlib
+python -m pip install numpy scikit-learn matplotlib
 python run_kmeans_demo.py
 ```
 
-`kmeans_clustering(X, n_clusters, max_iter, tol, random_state)` accepts rows as observations and columns as features. It returns zero-based cluster IDs, centroids, and an information dictionary. The demo uses Matplotlib only to draw the plot.
+Use the wrapper from `python/` like this:
 
-## Algorithm
+```python
+from kmeans_library import kmeans_library
+labels, centers, info = kmeans_library(X, n_clusters=3, n_init=10, random_state=42)
+```
 
-1. Initialize `K` centroids by sampling distinct observations.
-2. Compute squared Euclidean distances from every observation to every centroid.
-3. Assign each observation to its nearest centroid.
-4. Replace each centroid with the mean of the observations assigned to it.
-5. Stop when the largest coordinate-wise centroid change is at most `tol`, or when `max_iter` is reached.
+Labels are zero-based. The wrapper returns scikit-learn's selected model inertia, iteration count, convergence indicator, and cluster sizes.
 
-An empty cluster can occur, especially with duplicate observations or poor initialization. The supplied original script takes the mean of an empty set, which can produce `NaN` centroids. The maintained MATLAB and Python versions instead re-seed an empty cluster at a far-away observation and report convergence status.
+### Python from-scratch version
+
+Only NumPy is needed for the function itself:
+
+```python
+from kmeans_clustering import kmeans_clustering
+labels, centers, info = kmeans_clustering(X, n_clusters=3, random_state=42)
+```
+
+This complete Lloyd implementation returns zero-based labels, centroids, iterations, convergence status, inertia, and cluster sizes.
+
+## Supplied example
+
+The original script generates three 2-D Gaussian clouds with 100 observations near each of \([2,2]\), \([-2,-2]\), and \([2,-2]\), and requests \(K=3\). The demos create data in code and compare the library and hand-written implementations on the same observations. Numeric cluster IDs and plot colors are arbitrary and can permute between implementations.
+
+![Supplied K-means clustering result](assets/k-means-result.png)
 
 ## Important choices and limitations
 
-- **Feature scale:** K-means uses Euclidean distance. Standardize features with different units or scales, and fit the scaler using training data only when evaluating downstream models.
-- **Choosing `K`:** `K` is an input. Compare domain-informed candidates with inertia curves, silhouette scores, and stability across seeds; no single diagnostic proves the correct number of clusters.
-- **Initialization:** different starts can reach different local minima. Repeat with several seeds or use a production library with `n_init` restarts for important analyses.
-- **Geometry:** centroids and squared Euclidean distance favor compact, roughly spherical groups. K-means is sensitive to outliers and is a poor fit for strongly varying densities or non-convex groups.
-- **Outliers:** extreme observations can pull centroids. Inspect them and consider robust alternatives where appropriate.
-- **Evaluation:** if reference labels exist, use them only for post-hoc evaluation, not as K-means inputs. Cluster IDs may permute between runs.
-- **Complexity:** a typical run costs approximately `O(N K D I)` for `I` iterations; memory use is approximately `O(NK + KD)` in these straightforward implementations.
-
-## Reproducibility and validation
-
-The demos use fixed seeds and generate the data in code, so no private dataset is required. Compare the results from several seeds, inspect cluster sizes and inertia, and check that each observation has one valid cluster ID. The MATLAB and Python random-number generators differ, so identical seeds do not produce identical points; compare the procedure and qualitative result rather than point-for-point output.
+- **Feature scales:** Euclidean distance gives larger-scale features more influence. Standardize features measured in different units. Fit transformations only on training data when preparing inputs for downstream evaluation.
+- **Choosing \(K\):** compare domain-informed candidates using inertia curves, silhouette scores, and stability across seeds. These diagnostics inform rather than prove the correct cluster count.
+- **Local minima:** use several initializations and compare inertia. The library wrappers default to 10 K-means++ starts; tune the count for the problem.
+- **Cluster geometry:** the squared Euclidean objective favors compact, roughly spherical clusters. K-means can perform poorly for non-convex shapes, widely varying densities, or strong outliers.
+- **Labels:** cluster IDs are arbitrary. If known labels exist, use them only for post-hoc evaluation rather than as K-means inputs.
+- **Complexity:** a straightforward Lloyd iteration costs approximately \(O(NKD)\); across \(I\) iterations this is \(O(NKDI)\). The distance matrix requires \(O(NK)\) memory.
+- **Randomness:** MATLAB and NumPy use different random generators; the same seed does not yield identical data or initial centers. Compare algorithm behavior and inertia, not the exact label numbers.
 
 ## References
 
-- Lloyd, S. (1982). “Least squares quantization in PCM.” *IEEE Transactions on Information Theory*, 28(2), 129–137. DOI: [10.1109/TIT.1982.1056489](https://doi.org/10.1109/TIT.1982.1056489).
+- Lloyd, S. (1982). “Least squares quantization in PCM.” *IEEE Transactions on Information Theory*, 28(2), 129–137. [DOI: 10.1109/TIT.1982.1056489](https://doi.org/10.1109/TIT.1982.1056489).
 - MacQueen, J. (1967). “Some methods for classification and analysis of multivariate observations.” *Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability*, 1, 281–297.
-- scikit-learn user guide, [Clustering: K-means](https://scikit-learn.org/stable/modules/clustering.html#k-means).
+- Arthur, D., and Vassilvitskii, S. (2007). “k-means++: The advantages of careful seeding.” *Proceedings of the 18th Annual ACM-SIAM Symposium on Discrete Algorithms*, 1027–1035. [Paper](https://theory.stanford.edu/~sergei/papers/kMeansPP-soda.pdf).
+- MATLAB documentation, [`kmeans`](https://www.mathworks.com/help/stats/kmeans.html).
+- scikit-learn documentation, [`sklearn.cluster.KMeans`](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html).
