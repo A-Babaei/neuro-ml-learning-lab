@@ -1,4 +1,4 @@
-"""Distance-weighted K-nearest-neighbor classification with NumPy only."""
+"""KNN, weighted KNN, and Dudani distance-weighted KNN using NumPy only."""
 
 from __future__ import annotations
 
@@ -33,8 +33,8 @@ def weighted_knn_classify(
         raise ValueError("k must be an integer between 1 and the number of training rows.")
     if metric not in {"euclidean", "manhattan", "chebyshev", "minkowski", "cosine", "correlation"}:
         raise ValueError("Unsupported metric. See the README for supported names.")
-    if weighting not in {"inverse", "gaussian"}:
-        raise ValueError("weighting must be 'inverse' or 'gaussian'.")
+    if weighting not in {"uniform", "inverse", "gaussian", "dudani"}:
+        raise ValueError("weighting must be 'uniform', 'inverse', 'gaussian', or 'dudani'.")
     if sigma <= 0 or not np.isfinite(sigma):
         raise ValueError("sigma must be finite and positive.")
     if minkowski_p <= 0 or not np.isfinite(minkowski_p):
@@ -64,15 +64,40 @@ def weighted_knn_classify(
 
 
 def _weights(distances: np.ndarray, weighting: str, sigma: float) -> np.ndarray:
+    if weighting == "uniform":
+        return np.full(len(distances), 1.0 / len(distances))
     exact = distances == 0
-    if exact.any():
+    if weighting == "inverse" and exact.any():
         return exact.astype(float) / exact.sum()
     if weighting == "inverse":
         raw = 1.0 / distances
-    else:
+    elif weighting == "gaussian":
         raw = np.exp(-0.5 * (distances / sigma) ** 2)
+    else:  # Dudani's linear distance weighting over the selected k neighbors.
+        span = distances[-1] - distances[0]
+        if span == 0:
+            return np.full(len(distances), 1.0 / len(distances))
+        raw = (distances[-1] - distances) / span
     total = raw.sum()
     return raw / total if total > 0 and np.isfinite(total) else np.full(len(distances), 1.0 / len(distances))
+
+
+def knn_classify(*args, **kwargs):
+    """Plain KNN: every one of the selected neighbors casts an equal vote."""
+    kwargs["weighting"] = "uniform"
+    return weighted_knn_classify(*args, **kwargs)
+
+
+def wknn_classify(*args, **kwargs):
+    """WKNN using inverse-distance weights (the supplied script's classifier family)."""
+    kwargs["weighting"] = "inverse"
+    return weighted_knn_classify(*args, **kwargs)
+
+
+def dwknn_classify(*args, **kwargs):
+    """DWKNN using Dudani's linear distance weights."""
+    kwargs["weighting"] = "dudani"
+    return weighted_knn_classify(*args, **kwargs)
 
 
 def _distances(query: np.ndarray, rows: np.ndarray, metric: str, p: float) -> np.ndarray:

@@ -3,7 +3,9 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-from weighted_knn import weighted_knn_classify
+from knn import knn_classify
+from wknn import wknn_classify
+from dwknn import dwknn_classify
 
 
 def main() -> None:
@@ -13,12 +15,14 @@ def main() -> None:
     y_train = np.repeat(np.arange(1, 4), 50)
     X_test = np.array([[0.8, 0.0]])
 
-    predicted, scores, classes, neighbors = weighted_knn_classify(
-        X_train, y_train, X_test, k=15, metric="euclidean", weighting="inverse"
-    )
-    print("Predicted class:", predicted[0])
-    print("Class scores:", dict(zip(classes.tolist(), scores[0].round(3).tolist())))
-    print("Selected training row indices:", neighbors[0])
+    methods = [("KNN", knn_classify), ("WKNN", wknn_classify), ("DWKNN", dwknn_classify)]
+    for name, classify in methods:
+        predicted, scores, classes, neighbors = classify(
+            X_train, y_train, X_test, k=15, metric="euclidean"
+        )
+        score_map = dict(zip(classes.tolist(), scores[0].round(3).tolist()))
+        print(f"{name}: predicted class {predicted[0]}, class scores {score_map}")
+        print("  selected training row indices:", neighbors[0])
 
     plt.scatter(X_train[:, 0], X_train[:, 1], c=y_train, cmap="viridis", s=28, alpha=0.75)
     plt.scatter(*X_test[0], marker="x", c="red", s=150, linewidths=3, label="Query")
