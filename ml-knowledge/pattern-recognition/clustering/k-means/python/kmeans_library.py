@@ -44,10 +44,11 @@ def kmeans_library(
     ).fit(X)
     info: dict[str, object] = {
         "iterations": int(model.n_iter_),
-        "converged": model.n_iter_ < max_iter,
         "inertia": float(model.inertia_),
         "cluster_sizes": np.bincount(model.labels_, minlength=n_clusters),
         "initialization": "k-means++",
         "restarts": n_init,
     }
     return model.labels_, model.cluster_centers_, info
+
+
