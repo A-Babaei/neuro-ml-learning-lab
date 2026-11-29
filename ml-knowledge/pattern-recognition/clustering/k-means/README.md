@@ -106,7 +106,7 @@ from kmeans_library import kmeans_library
 labels, centers, info = kmeans_library(X, n_clusters=3, n_init=10, random_state=42)
 ```
 
-Labels are zero-based. The wrapper returns scikit-learn's selected model inertia, iteration count, convergence indicator, and cluster sizes.
+Labels are zero-based. The wrapper returns scikit-learn's selected model inertia, iteration count, and cluster sizes. The from-scratch implementation also reports its own stopping status.
 
 ### Python from-scratch version
 
@@ -142,3 +142,4 @@ The original script generates three 2-D Gaussian clouds with 100 observations ne
 - Arthur, D., and Vassilvitskii, S. (2007). “k-means++: The advantages of careful seeding.” *Proceedings of the 18th Annual ACM-SIAM Symposium on Discrete Algorithms*, 1027–1035. [Paper](https://theory.stanford.edu/~sergei/papers/kMeansPP-soda.pdf).
 - MATLAB documentation, [`kmeans`](https://www.mathworks.com/help/stats/kmeans.html).
 - scikit-learn documentation, [`sklearn.cluster.KMeans`](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html).
+
