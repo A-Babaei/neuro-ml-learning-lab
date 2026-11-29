@@ -80,7 +80,6 @@ For discrete feature values $x_j\in\{1,\ldots,V_j\}$, estimate a smoothed class-
 
 The supplied code models a joint multivariate Gaussian per class:
 
-$
 $$
 \begin{aligned}
 \log p(x\mid C_k)
@@ -90,7 +89,6 @@ d\log(2\pi)+\log|\Sigma_k|\\
 \Bigr].
 \end{aligned}
 $$
-$
 
 This allows within-class feature correlations, but estimates $d(d+1)/2$ covariance terms per class, needs more data, and can be unstable when covariance is singular. A diagonal covariance gives Gaussian NB. Shrinkage or regularization can stabilize the full-covariance model.
 
