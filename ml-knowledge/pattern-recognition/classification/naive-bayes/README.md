@@ -13,17 +13,17 @@ This section collects Bayesian classifiers, with library and from-scratch exampl
 
 ## Bayes rule
 
-For classes (C_k), feature vector (x), prior (pi_k=P(C_k)), likelihood (p(x\mid C_k)), and evidence (p(x)):
+For classes $C_k$, feature vector $x$, prior $\pi_k=P(C_k)$, likelihood $p(x\mid C_k)$, and evidence $p(x)$, Bayes' rule gives:
 
-\[
+$$
 P(C_k\mid x)=\frac{p(x\mid C_k)\,\pi_k}{\sum_{j=1}^{K}p(x\mid C_j)\,\pi_j}.
-\]
+$$
 
 The denominator is common to all classes, so maximum a posteriori (MAP) classification is
 
-\[
+$$
 \hat y=\arg\max_k\left[\log\pi_k+\log p(x\mid C_k)\right].
-\]
+$$
 
 Log scores avoid underflow when multiplying many small probabilities. Priors can be empirical, uniform, or supplied by the application.
 
@@ -31,10 +31,10 @@ Log scores avoid underflow when multiplying many small probabilities. Priors can
 
 Naive Bayes assumes features are independent **conditional on the class**:
 
-\[
+$$
 p(x\mid C_k)=\prod_{j=1}^{d}p(x_j\mid C_k),\qquad
 \hat y=\arg\max_k\left[\log\pi_k+\sum_{j=1}^{d}\log p(x_j\mid C_k)\right].
-\]
+$$
 
 This assumption makes estimation simple and often effective for high-dimensional sparse data. It is an approximation; correlated features can make posterior probabilities poorly calibrated even when classification accuracy is useful.
 
@@ -42,33 +42,33 @@ This assumption makes estimation simple and often effective for high-dimensional
 
 ### Gaussian Naive Bayes
 
-For continuous feature (j), class (k) has mean \(\mu_{kj}\) and variance \(\sigma^2_{kj}\):
+For continuous feature $j$, class $k$ has mean $\mu_{kj}$ and variance $\sigma^2_{kj}$:
 
-\[
+$$
 p(x_j\mid C_k)=\frac{1}{\sqrt{2\pi\sigma^2_{kj}}}
 \exp\!\left[-\frac{(x_j-\mu_{kj})^2}{2\sigma^2_{kj}}\right].
-\]
+$$
 
 Estimate means and variances per class-feature pair. A variance floor or smoothing parameter prevents near-zero variance from dominating scores. Use for continuous features whose within-class marginal distributions are roughly bell-shaped.
 
 ### Multinomial Naive Bayes
 
-For nonnegative count features, with token/count (x_j\), class-feature count (N_{kj}\), and additive smoothing \(\alpha\geq0\):
+For nonnegative count features, let $x_j$ be a feature count, $N_{kj}$ the count of feature $j$ in class $k$, and $\alpha\geq0$ the additive-smoothing constant:
 
-\[
+$$
 \theta_{kj}=\frac{N_{kj}+\alpha}{\sum_j N_{kj}+\alpha d},\qquad
 \log p(x\mid C_k)=\sum_j x_j\log\theta_{kj}+\text{constant}.
-\]
+$$
 
 Common for bag-of-words and event counts. `ComplementNB` estimates each class from the complement of that class and can improve imbalanced text classification.
 
 ### Bernoulli Naive Bayes
 
-For binary indicators \(x_j\in\{0,1\}\),
+For binary indicators $x_j\in\{0,1\}$, the class-conditional log likelihood is
 
-\[
+$$
 \log p(x\mid C_k)=\sum_j\left[x_j\log\theta_{kj}+(1-x_j)\log(1-\theta_{kj})\right].
-\]
+$$
 
 Unlike Multinomial NB, absent features contribute evidence. Smoothing keeps probabilities away from zero and one.
 
@@ -80,9 +80,9 @@ For discrete feature values (x_j\in\{1,\ldots,V_j\}\), estimate a smoothed class
 
 The supplied code models a joint multivariate Gaussian per class:
 
-\[
+$$
 \log p(x\mid C_k)=-\tfrac12\left[d\log(2\pi)+\log|\Sigma_k|+(x-\mu_k)^T\Sigma_k^{-1}(x-\mu_k)\right].
-\]
+$$
 
 This allows within-class feature correlations, but estimates \(d(d+1)/2\) covariance terms per class, needs more data, and can be unstable when covariance is singular. A diagonal covariance gives Gaussian NB. Shrinkage or regularization can stabilize the full-covariance model.
 
