@@ -24,12 +24,14 @@ Eliminating the slack gives hinge-loss minimization. This repository's from-scra
 
 The dual formulation is:
 
-$$
-\max_{\alpha}\;\sum_i\alpha_i-\frac12\sum_i\sum_j\alpha_i\alpha_jy_iy_jK(x_i,x_j)
-$$
-$$
-\text{subject to}\quad 0\le\alpha_i\le C,\quad\sum_i\alpha_i y_i=0. 
-$$
+$
+\begin{aligned}
+\max_{\alpha}\quad
+& \sum_i\alpha_i-\frac12\sum_i\sum_j\alpha_i\alpha_jy_iy_jK(x_i,x_j)\\
+\text{subject to}\quad
+& 0\le\alpha_i\le C,\qquad \sum_i\alpha_i y_i=0.
+\end{aligned}
+$
 Only examples with nonzero dual coefficients are support vectors. For a kernel model, $f(x)=\sum_i\alpha_i y_iK(x_i,x)+b$. A kernel is valid when it is a positive-semidefinite similarity function; it corresponds to an inner product in an implicit feature space.
 
 ### Common kernels
