@@ -74,7 +74,7 @@ Unlike Multinomial NB, absent features contribute evidence. Smoothing keeps prob
 
 ### Categorical Naive Bayes
 
-For discrete feature values (x_j\in\{1,\ldots,V_j\}\), estimate a smoothed class-conditional probability table for each feature. This is appropriate when categories are labels rather than numeric magnitudes; do not encode categories as arbitrary real numbers and use Gaussian NB.
+For discrete feature values $x_j\in\{1,\ldots,V_j\}$, estimate a smoothed class-conditional probability table for each feature. This is appropriate when categories are labels rather than numeric magnitudes; do not encode categories as arbitrary real numbers and use Gaussian NB.
 
 ### Gaussian Bayes with full covariance (QDA)
 
