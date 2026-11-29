@@ -9,14 +9,14 @@ It also preserves the supplied university materials and includes reproducible ex
 
 ## Mathematical formulation
 
-Let the dataset be \(X=\{x_1,\ldots,x_N\}\), with \(x_i\in\mathbb{R}^D\), and choose \(K\) clusters. K-means jointly selects centroids \(\mu_1,\ldots,\mu_K\) and assignments \(z_i\in\{1,\ldots,K\}\) to minimize the within-cluster sum of squared errors (also called inertia):
+Let the dataset be $X=\{x_1,\ldots,x_N\}$, with $x_i\in\mathbb{R}^D$, and choose $K$ clusters. K-means jointly selects centroids $\mu_1,\ldots,\mu_K$ and assignments $z_i\in\{1,\ldots,K\}$ to minimize the within-cluster sum of squared errors (also called inertia):
 
 $$
 \min_{\mu_1,\ldots,\mu_K,\;z_1,\ldots,z_N}
 J = \sum_{i=1}^{N}\left\|x_i-\mu_{z_i}\right\|_2^2.
 $$
 
-Equivalently, using binary membership indicators \(r_{ik}\in\{0,1\}\), where \(r_{ik}=1\) means observation \(i\) belongs to cluster \(k\):
+Equivalently, using binary membership indicators $r_{ik}\in\{0,1\}$, where $r_{ik}=1$ means observation $i$ belongs to cluster $k$:
 
 $$
 J = \sum_{i=1}^{N}\sum_{k=1}^{K} r_{ik}\left\|x_i-\mu_k\right\|_2^2,
@@ -31,7 +31,7 @@ $$
 z_i^{(t+1)}=\arg\min_{k\in\{1,\ldots,K\}}\left\|x_i-\mu_k^{(t)}\right\|_2^2.
 $$
 
-**2. Update step.** With assignments fixed, minimize the objective with respect to each centroid. For cluster \(C_k=\{i:z_i=k\}\), set the derivative of the squared-error sum to zero:
+**2. Update step.** With assignments fixed, minimize the objective with respect to each centroid. For cluster $C_k=\{i:z_i=k\}$, set the derivative of the squared-error sum to zero:
 
 $$
 \frac{\partial}{\partial\mu_k}\sum_{i\in C_k}\|x_i-\mu_k\|_2^2
@@ -121,18 +121,18 @@ This complete Lloyd implementation returns zero-based labels, centroids, iterati
 
 ## Supplied example
 
-The original script generates three 2-D Gaussian clouds with 100 observations near each of \([2,2]\), \([-2,-2]\), and \([2,-2]\), and requests \(K=3\). The demos create data in code and compare the library and hand-written implementations on the same observations. Numeric cluster IDs and plot colors are arbitrary and can permute between implementations.
+The original script generates three 2-D Gaussian clouds with 100 observations near each of $[2,2]$, $[-2,-2]$, and $[2,-2]$, and requests $K=3$. The demos create data in code and compare the library and hand-written implementations on the same observations. Numeric cluster IDs and plot colors are arbitrary and can permute between implementations.
 
 ![Supplied K-means clustering result](assets/k-means-result.png)
 
 ## Important choices and limitations
 
 - **Feature scales:** Euclidean distance gives larger-scale features more influence. Standardize features measured in different units. Fit transformations only on training data when preparing inputs for downstream evaluation.
-- **Choosing \(K\):** compare domain-informed candidates using inertia curves, silhouette scores, and stability across seeds. These diagnostics inform rather than prove the correct cluster count.
+- **Choosing $K$:** compare domain-informed candidates using inertia curves, silhouette scores, and stability across seeds. These diagnostics inform rather than prove the correct cluster count.
 - **Local minima:** use several initializations and compare inertia. The library wrappers default to 10 K-means++ starts; tune the count for the problem.
 - **Cluster geometry:** the squared Euclidean objective favors compact, roughly spherical clusters. K-means can perform poorly for non-convex shapes, widely varying densities, or strong outliers.
 - **Labels:** cluster IDs are arbitrary. If known labels exist, use them only for post-hoc evaluation rather than as K-means inputs.
-- **Complexity:** a straightforward Lloyd iteration costs approximately \(O(NKD)\); across \(I\) iterations this is \(O(NKDI)\). The distance matrix requires \(O(NK)\) memory.
+- **Complexity:** a straightforward Lloyd iteration costs approximately $O(NKD)$; across $I$ iterations this is $O(NKDI)$. The distance matrix requires $O(NK)$ memory.
 - **Randomness:** MATLAB and NumPy use different random generators; the same seed does not yield identical data or initial centers. Compare algorithm behavior and inertia, not the exact label numbers.
 
 ## References
