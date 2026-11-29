@@ -7,6 +7,7 @@ This topic covers epsilon-support vector regression (epsilon-SVR), using the sup
 For observations $(x_i,y_i)$, epsilon-SVR fits a function $f(x)=w^\top\phi(x)+b$ while ignoring residuals within an epsilon tube. Slack variables $\xi_i,\xi_i^*\ge0$ allow violations:
 
 $
+$$
 \begin{aligned}
 \min_{w,b,\xi,\xi^*}\quad
 & \frac12\|w\|^2+C\sum_{i=1}^n(\xi_i+\xi_i^*)\\
@@ -14,10 +15,12 @@ $
 & y_i-f(x_i)\le\epsilon+\xi_i,\\
 & f(x_i)-y_i\le\epsilon+\xi_i^*.
 \end{aligned}
+$$
 $
 The corresponding epsilon-insensitive loss is $L_\epsilon(y,f)=\max(0,|y-f|-\epsilon)$. The dual uses two nonnegative coefficient vectors $\alpha,\alpha^*$:
 
 $
+$$
 \begin{aligned}
 \max_{\alpha,\alpha^*}\quad
 &-\frac12(\alpha-\alpha^*)^\top K(\alpha-\alpha^*)
@@ -26,6 +29,7 @@ $
 &\mathbf1^\top(\alpha-\alpha^*)=0,\qquad
 0\le\alpha_i,\alpha_i^*\le C.
 \end{aligned}
+$$
 $
 Prediction is $f(x)=\sum_i(\alpha_i-\alpha_i^*)K(x_i,x)+b$. For a free support vector, $0<\alpha_i<C$ gives $b=y_i-\epsilon-\sum_j(\alpha_j-\alpha_j^*)K(x_j,x_i)$; $0<\alpha_i^*<C$ gives $b=y_i+\epsilon-\sum_j(\alpha_j-\alpha_j^*)K(x_j,x_i)$. Implementations average the valid free-support-vector intercept estimates. `C` controls fit-versus-flatness regularization; `epsilon` controls tube width and sparsity.
 
