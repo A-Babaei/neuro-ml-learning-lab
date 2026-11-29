@@ -8,11 +8,15 @@ Xtrain = [randn(50, 2) * 0.65 + centers(1, :); ...
 ytrain = [ones(50, 1); 2 * ones(50, 1); 3 * ones(50, 1)];
 Xtest = [0.8, 0];
 
-[predicted, scores, classes, neighbors] = weighted_knn_classify( ...
-    Xtrain, ytrain, Xtest, 15, 'euclidean', 'inverse', 1, 5);
-fprintf('Predicted class: %g\n', predicted(1));
-disp(table(classes, scores', 'VariableNames', {'Class', 'WeightedScore'}));
-fprintf('Neighbor training rows: '); fprintf('%d ', neighbors(1, :)); fprintf('\n');
+methods = {@knn_classify, @wknn_classify, @dwknn_classify};
+methodNames = {'KNN', 'WKNN', 'DWKNN'};
+for m = 1:numel(methods)
+    [predicted, scores, classes, neighbors] = methods{m}( ...
+        Xtrain, ytrain, Xtest, 15, 'euclidean', 5);
+    fprintf('%s predicted class: %g\n', methodNames{m}, predicted(1));
+    disp(table(classes, scores', 'VariableNames', {'Class', 'VoteScore'}));
+    fprintf('Neighbor training rows: '); fprintf('%d ', neighbors(1, :)); fprintf('\n');
+end
 
 figure('Name', 'Weighted KNN', 'Color', 'w');
 hold on;

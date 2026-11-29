@@ -3,7 +3,7 @@ function [predictions, scores, classes, neighborIdx] = weighted_knn_classify( ..
 %WEIGHTED_KNN_CLASSIFY Classify rows of Xtest using distance-weighted KNN.
 %   Xtrain is N-by-D, ytrain has N labels, and Xtest is M-by-D.
 %   Supported metrics: euclidean, manhattan, chebyshev, minkowski,
-%   cosine, correlation. Weighting is inverse or gaussian.
+%   cosine, correlation. Weighting is uniform, inverse, gaussian, or dudani.
 %   Exact matches vote equally among themselves and exclude nonmatches.
 %
 %   [predictions,scores,classes,neighborIdx] = weighted_knn_classify(...)
@@ -32,7 +32,8 @@ function [predictions, scores, classes, neighborIdx] = weighted_knn_classify( ..
     weighting = lower(string(weighting));
     validMetrics = ["euclidean", "manhattan", "chebyshev", "minkowski", "cosine", "correlation"];
     if ~any(metric == validMetrics), error('Unsupported distance metric: %s', metric); end
-    if ~any(weighting == ["inverse", "gaussian"]), error('weighting must be inverse or gaussian.'); end
+    validWeights = ["uniform", "inverse", "gaussian", "dudani"];
+    if ~any(weighting == validWeights), error('Unsupported weighting rule: %s', weighting); end
 
     Xtrain = double(Xtrain);
     Xtest = double(Xtest);
@@ -51,16 +52,26 @@ function [predictions, scores, classes, neighborIdx] = weighted_knn_classify( ..
         neighborIdx(q, :) = idx';
 
         exact = (d == 0);
-        if any(exact)
+        if weighting == "uniform"
+            weights = ones(size(d)) / numel(d);
+        elseif weighting == "inverse" && any(exact)
             weights = double(exact) / sum(exact);
         elseif weighting == "inverse"
             weights = 1 ./ d;
             weights = weights / sum(weights);
-        else
+        elseif weighting == "gaussian"
             weights = exp(-0.5 * (d ./ sigma).^2);
             if sum(weights) == 0 || ~all(isfinite(weights))
                 weights = ones(size(d)) / numel(d);
             else
+                weights = weights / sum(weights);
+            end
+        else % Dudani linear distance weighting over the selected k neighbors.
+            span = d(end) - d(1);
+            if span == 0
+                weights = ones(size(d)) / numel(d);
+            else
+                weights = (d(end) - d) / span;
                 weights = weights / sum(weights);
             end
         end
