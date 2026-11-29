@@ -15,6 +15,7 @@ $$
 & f(x_i)-y_i\le\epsilon+\xi_i^*.
 \end{aligned}
 $$
+
 The corresponding epsilon-insensitive loss is $L_\epsilon(y,f)=\max(0,|y-f|-\epsilon)$. The dual uses two nonnegative coefficient vectors $\alpha,\alpha^*$:
 
 $$
@@ -27,6 +28,7 @@ $$
 0\le\alpha_i,\alpha_i^*\le C.
 \end{aligned}
 $$
+
 Prediction is $f(x)=\sum_i(\alpha_i-\alpha_i^*)K(x_i,x)+b$. For a free support vector, $0<\alpha_i<C$ gives $b=y_i-\epsilon-\sum_j(\alpha_j-\alpha_j^*)K(x_j,x_i)$; $0<\alpha_i^*<C$ gives $b=y_i+\epsilon-\sum_j(\alpha_j-\alpha_j^*)K(x_j,x_i)$. Implementations average the valid free-support-vector intercept estimates. `C` controls fit-versus-flatness regularization; `epsilon` controls tube width and sparsity.
 
 The provided original MATLAB training script solves the same dual quadratic program with `quadprog`. Its predictor then evaluates the kernel expansion. The maintained from-scratch version recomputes bias from free support vectors; the original source is preserved unchanged for comparison.
