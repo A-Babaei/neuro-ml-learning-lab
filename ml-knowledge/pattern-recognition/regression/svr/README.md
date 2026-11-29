@@ -4,17 +4,25 @@ This topic covers epsilon-support vector regression (epsilon-SVR), using the sup
 
 ## Mathematical formulation
 
-For observations \((x_i,y_i)\), epsilon-SVR fits a function \(f(x)=w^\top\phi(x)+b\) while ignoring residuals within an epsilon tube. Slack variables \(\xi_i,\xi_i^*\ge0\) allow violations:
+For observations $(x_i,y_i)$, epsilon-SVR fits a function $f(x)=w^\top\phi(x)+b$ while ignoring residuals within an epsilon tube. Slack variables $\xi_i,\xi_i^*\ge0$ allow violations:
 
-$$\min_{w,b,\xi,\xi^*}\;\frac12\|w\|^2+C\sum_{i=1}^n(\xi_i+\xi_i^*)$$
-$$\text{such that } y_i-f(x_i)\le\epsilon+\xi_i,\quad f(x_i)-y_i\le\epsilon+\xi_i^*. $$
+$
+\min_{w,b,\xi,\xi^*}\;\frac12\|w\|^2+C\sum_{i=1}^n(\xi_i+\xi_i^*)
+$
+$
+\text{such that } y_i-f(x_i)\le\epsilon+\xi_i,\quad f(x_i)-y_i\le\epsilon+\xi_i^*. 
+$
 
-The corresponding epsilon-insensitive loss is \(L_\epsilon(y,f)=\max(0,|y-f|-\epsilon)\). The dual uses two nonnegative coefficient vectors \(\alpha,\alpha^*\):
+The corresponding epsilon-insensitive loss is $L_\epsilon(y,f)=\max(0,|y-f|-\epsilon)$. The dual uses two nonnegative coefficient vectors $\alpha,\alpha^*$:
 
-$$\max_{\alpha,\alpha^*}\;-\frac12(\alpha-\alpha^*)^\top K(\alpha-\alpha^*)-\epsilon\mathbf1^\top(\alpha+\alpha^*)+y^\top(\alpha-\alpha^*)$$
-$$\text{subject to }\mathbf1^\top(\alpha-\alpha^*)=0,\quad0\le\alpha_i,\alpha_i^*\le C. $$
+$
+\max_{\alpha,\alpha^*}\;-\frac12(\alpha-\alpha^*)^\top K(\alpha-\alpha^*)-\epsilon\mathbf1^\top(\alpha+\alpha^*)+y^\top(\alpha-\alpha^*)
+$
+$
+\text{subject to }\mathbf1^\top(\alpha-\alpha^*)=0,\quad0\le\alpha_i,\alpha_i^*\le C. 
+$
 
-Prediction is \(f(x)=\sum_i(\alpha_i-\alpha_i^*)K(x_i,x)+b\). For a free support vector, \(0<\alpha_i<C\) gives \(b=y_i-\epsilon-\sum_j(\alpha_j-\alpha_j^*)K(x_j,x_i)\); \(0<\alpha_i^*<C\) gives \(b=y_i+\epsilon-\sum_j(\alpha_j-\alpha_j^*)K(x_j,x_i)\). Implementations average the valid free-support-vector intercept estimates. `C` controls fit-versus-flatness regularization; `epsilon` controls tube width and sparsity.
+Prediction is $f(x)=\sum_i(\alpha_i-\alpha_i^*)K(x_i,x)+b$. For a free support vector, $0<\alpha_i<C$ gives $b=y_i-\epsilon-\sum_j(\alpha_j-\alpha_j^*)K(x_j,x_i)$; $0<\alpha_i^*<C$ gives $b=y_i+\epsilon-\sum_j(\alpha_j-\alpha_j^*)K(x_j,x_i)$. Implementations average the valid free-support-vector intercept estimates. `C` controls fit-versus-flatness regularization; `epsilon` controls tube width and sparsity.
 
 The provided original MATLAB training script solves the same dual quadratic program with `quadprog`. Its predictor then evaluates the kernel expansion. The maintained from-scratch version recomputes bias from free support vectors; the original source is preserved unchanged for comparison.
 
@@ -22,11 +30,11 @@ The provided original MATLAB training script solves the same dual quadratic prog
 
 | Kernel | Formula | Parameter meaning |
 |---|---|---|
-| Linear | \(x^\top z\) | linear function in original feature space |
-| RBF | \(\exp(-\gamma\|x-z\|^2)\) | `gamma` sets locality; MATLAB wrapper may express this as a length scale |
-| Polynomial | \((\gamma x^\top z+r)^p\) | degree and offset govern interactions |
+| Linear | $x^\top z$ | linear function in original feature space |
+| RBF | $\exp(-\gamma\|x-z\|^2)$ | `gamma` sets locality; MATLAB wrapper may express this as a length scale |
+| Polynomial | $(\gamma x^\top z+r)^p$ | degree and offset govern interactions |
 
-This repository's Python scratch implementation uses \(\gamma=1/d\) by default for RBF/poly. Its MATLAB implementation uses an RBF width \(\sigma\), \(\exp(-\|x-z\|^2/(2\sigma^2))\), matching the supplied course kernel, and the polynomial form \((x^\top z+1)^p\). Library defaults differ; set parameters explicitly for controlled comparisons.
+This repository's Python scratch implementation uses $\gamma=1/d$ by default for RBF/poly. Its MATLAB implementation uses an RBF width $\sigma$, $\exp(-\|x-z\|^2/(2\sigma^2))$, matching the supplied course kernel, and the polynomial form $(x^\top z+1)^p$. Library defaults differ; set parameters explicitly for controlled comparisons.
 
 ## Contents
 
@@ -85,7 +93,7 @@ The maintained MATLAB functions use observations in rows, unlike the supplied or
 | Method | Objective / role | Available here |
 |---|---|---|
 | Epsilon-SVR | Epsilon-insensitive loss; support vectors lie on/outside the epsilon tube | Library and explicit dual, MATLAB/Python |
-| Nu-SVR | Uses \(\nu\) to control tube/support-vector behavior | Python library helper; MATLAB via `fitrsvm` options |
+| Nu-SVR | Uses $\nu$ to control tube/support-vector behavior | Python library helper; MATLAB via `fitrsvm` options |
 | Linear SVR | Scalable linear regression, especially with many features | Library: `LinearSVR` / MATLAB `fitrlinear` can be added for high-dimensional data |
 | Weighted SVR | Per-sample costs for heteroscedastic or unequal-reliability observations | Use sample weights in supported library estimators; not in scratch solver |
 | Robust alternatives | Huber, quantile, or asymmetric losses when epsilon loss is unsuitable | Compare with non-SVM regressors; not equivalent to epsilon-SVR |
