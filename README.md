@@ -4,7 +4,8 @@ A personal knowledge base for machine learning, biomedical signal processing, el
 
 ## Download
 
-[Download the current starter package](neuro-ml-learning-lab.zip). It includes MATLAB and Python pattern-recognition examples, documentation, and preserved source materials.
+- [Download the knowledge scaffold](ml-knowledge-scaffold.zip). It contains topic guides, starter folders, and note and experiment templates.
+- [Download the original starter package](neuro-ml-learning-lab.zip). It includes MATLAB and Python pattern-recognition examples, documentation, and preserved source materials.
 
 ## Learning areas
 
