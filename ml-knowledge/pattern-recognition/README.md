@@ -1,49 +1,41 @@
 # Pattern Recognition
 
-This section collects methods for representing data, learning decision rules, discovering groups, and evaluating predictive systems.
+Pattern recognition uses measured features to assign labels, discover groups, and describe structure. This section is organized by learning task, with each method documenting its assumptions, evaluation, and reproducible MATLAB and Python examples.
 
-## Current categories
+## Categories and projects
 
-- [Clustering](clustering/README.md): unsupervised grouping, starting with [K-means](clustering/k-means/README.md).
-- [Classification](classification/README.md): supervised classification, starting with [weighted K-nearest neighbors](classification/weighted-knn/README.md).
-
-Each method should include readable MATLAB and Python implementations, assumptions, examples, and notes on evaluation. The original course files are preserved in each method's `references/` directory; the updated implementations are documented separately.
-
-Methods that use measured features to assign labels, discover groups, or describe structure.
+- [Clustering](clustering/README.md): unsupervised grouping. Start with [K-means clustering](clustering/k-means/README.md), which includes MATLAB and Python implementations, a generated example, the original course script, the supplied notes, and the saved figures.
+- [Classification](classification/README.md): supervised prediction of class labels. Start with [weighted K-nearest neighbors](classification/weighted-knn/README.md), with MATLAB and Python implementations and a self-contained generated example.
 
 ## Core subjects
 
-- feature extraction and scaling
-- probability and Bayes decision rule
-- linear classifiers
-- support vector machines
-- trees and ensembles
-- nearest neighbors
-- clustering
-- dimensionality reduction
-- class imbalance
-- validation and performance metrics.
+- Feature extraction, representation, and scaling
+- Probability, statistical decision theory, and Bayes classifiers
+- Linear classifiers, support vector machines, trees, and ensembles
+- Nearest-neighbor methods and clustering
+- Dimensionality reduction and feature selection
+- Class imbalance, cross-validation, and performance metrics
 
-## Questions to explore
+## Suggested workflow
 
-How do feature choices affect generalization? How should a classifier be evaluated when classes are imbalanced?
+1. Inspect the observations, labels, feature units, missing values, and class balance.
+2. Split data into training, validation, and test sets before model selection.
+3. Fit preprocessing using training data only; apply the fitted transformation to validation and test data.
+4. Compare reasonable baselines and tune parameters on validation data or with cross-validation.
+5. Report appropriate per-class metrics, uncertainty, and important limitations.
+6. Save code, parameters, random seeds, environment information, and data provenance so the analysis can be reproduced.
 
-## Practical notes
+## Repository conventions
 
-Start with a small, well-documented dataset. Separate training, validation, and test data before tuning; report per-class metrics and uncertainty.
+Each method lives in its own subdirectory. Keep the explanatory README close to the code, separate `matlab/` and `python/` versions, and preserve supplied source materials under `references/`. Distinguish original course code from maintained implementations. Do not commit private or identifiable health data; record dataset sources, licenses, preprocessing, and access conditions.
 
-## Connections
-
-Biomedical signal processing supplies features and data; pattern recognition supplies decision and evaluation methods. Neural networks are one family of pattern recognition models.
-
-## Contents
+## Existing study folders
 
 - [Notes](notes/)
 - [Examples](examples/)
 - [Code](code/)
 - [Exercises](exercises/)
-- Add references in a eferences.md file as the topic grows.
 
-## References to add
+## Connections
 
-Record course materials and reliable books, papers, or documentation here. Include enough detail to find each source again.
+Biomedical signal processing supplies features and data for many recognition tasks. ICA and other blind source separation methods can provide representations for later clustering or classification. Neural networks are one family of learned models; compare them with simpler baselines before drawing conclusions.
