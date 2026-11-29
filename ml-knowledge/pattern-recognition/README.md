@@ -1,5 +1,14 @@
 # Pattern Recognition
 
+This section collects methods for representing data, learning decision rules, discovering groups, and evaluating predictive systems.
+
+## Current categories
+
+- [Clustering](clustering/README.md): unsupervised grouping, starting with [K-means](clustering/k-means/README.md).
+- [Classification](classification/README.md): supervised classification, starting with [weighted K-nearest neighbors](classification/weighted-knn/README.md).
+
+Each method should include readable MATLAB and Python implementations, assumptions, examples, and notes on evaluation. The original course files are preserved in each method's `references/` directory; the updated implementations are documented separately.
+
 Methods that use measured features to assign labels, discover groups, or describe structure.
 
 ## Core subjects
