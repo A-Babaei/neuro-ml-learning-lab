@@ -4,32 +4,56 @@ This topic covers epsilon-support vector regression (epsilon-SVR), using the sup
 
 ## Mathematical formulation
 
-For observations $(x_i,y_i)$, epsilon-SVR fits a function $f(x)=w^\top\phi(x)+b$ while ignoring residuals within an epsilon tube. Slack variables $\xi_i,\xi_i^{*}\ge0$ allow violations:
+For observations $(x_i,y_i)$, epsilon-SVR fits $f(x)=w^\top\phi(x)+b$ while ignoring residuals within an $\epsilon$-wide tube. The two nonnegative slack variables $\xi_i^+$ and $\xi_i^-$ measure violations on opposite sides of the tube.
+
+The primal optimization problem is:
+
+$$
+\min_{w,b,\xi^+,\xi^-}
+\quad \frac{1}{2}\|w\|_2^2+C\sum_{i=1}^{n}(\xi_i^++\xi_i^-)
+$$
+
+subject to
 
 $$
 \begin{aligned}
-\min_{w,b,\xi,\xi^{*}}\quad
-& \frac{1}{2}\|w\|^2+C\sum_{i=1}^n(\xi_i+\xi_i^{*})\\
-\text{subject to}\quad
-& y_i-f(x_i)\le\epsilon+\xi_i,\\
-& f(x_i)-y_i\le\epsilon+\xi_i^{*}.
+y_i-f(x_i)&\le \epsilon+\xi_i^+,\\
+f(x_i)-y_i&\le \epsilon+\xi_i^-,\\
+\xi_i^+,\xi_i^-&\ge0.
 \end{aligned}
 $$
 
-The corresponding epsilon-insensitive loss is $L_\epsilon(y,f)=\max(0,|y-f|-\epsilon)$. The dual uses two nonnegative coefficient vectors $\alpha,\alpha^{*}$:
+The corresponding epsilon-insensitive loss is
+
+$$
+L_\epsilon(y,f)=\max\!\left(0,\lvert y-f\rvert-\epsilon\right).
+$$
+
+Let $\alpha_i^+$ and $\alpha_i^-$ be the dual coefficients for the upper and lower tube constraints. With kernel matrix $K_{ij}=K(x_i,x_j)$, the dual problem is:
 
 $$
 \begin{aligned}
-\max_{\alpha,\alpha^{*}}\quad
-&-\frac{1}{2}(\alpha-\alpha^{*})^\top K(\alpha-\alpha^{*})
--\epsilon\mathbf{1}^\top(\alpha+\alpha^{*})+y^\top(\alpha-\alpha^{*})\\
+\max_{\alpha^+,\alpha^-}\quad
+&-\frac{1}{2}(\alpha^+-\alpha^-)^\top K(\alpha^+-\alpha^-)
+-\epsilon\mathbf{1}^\top(\alpha^++\alpha^-)
++y^\top(\alpha^+-\alpha^-)\\
 \text{subject to}\quad
-&\mathbf{1}^\top(\alpha-\alpha^{*})=0,\qquad
-0\le\alpha_i,\alpha_i^{*}\le C.
+&\mathbf{1}^\top(\alpha^+-\alpha^-)=0,\\
+&0\le\alpha_i^+,\alpha_i^-\le C.
 \end{aligned}
 $$
 
-Prediction is $f(x)=\sum_i(\alpha_i-\alpha_i^{*})K(x_i,x)+b$. For a free support vector, $0<\alpha_i<C$ gives $b=y_i-\epsilon-\sum_j(\alpha_j-\alpha_j^*)K(x_j,x_i)$; $0<\alpha_i^{*}<C$ gives $b=y_i+\epsilon-\sum_j(\alpha_j-\alpha_j^*)K(x_j,x_i)$. Implementations average the valid free-support-vector intercept estimates. `C` controls fit-versus-flatness regularization; `epsilon` controls tube width and sparsity.
+Prediction uses the kernel expansion
+
+$$
+f(x)=\sum_{i=1}^{n}(\alpha_i^+-\alpha_i^-)K(x_i,x)+b.
+$$
+
+For a free support vector, $0<\alpha_i^+<C$ gives
+$b=y_i-\epsilon-\sum_j(\alpha_j^+-\alpha_j^-)K(x_j,x_i)$;
+$0<\alpha_i^-<C$ gives
+$b=y_i+\epsilon-\sum_j(\alpha_j^+-\alpha_j^-)K(x_j,x_i)$.
+Implementations average valid free-support-vector intercept estimates. $C$ controls regularization, while $\epsilon$ sets tube width and model sparsity.
 
 The provided original MATLAB training script solves the same dual quadratic program with `quadprog`. Its predictor then evaluates the kernel expansion. The maintained from-scratch version recomputes bias from free support vectors; the original source is preserved unchanged for comparison.
 
