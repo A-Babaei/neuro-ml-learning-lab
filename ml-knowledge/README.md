@@ -8,6 +8,7 @@ A personal, growing repository of concepts, course notes, worked examples, code,
 | --- | --- |
 | [Pattern Recognition](pattern-recognition/README.md) | Feature representations, statistical decision theory, classifiers, clustering, evaluation |
 | [Biomedical Signal Processing](biomedical-signal-processing/README.md) | Acquisition, filtering, artifacts, analysis, and interpretation of physiological signals |
+| [Signal Processing](signal-processing/README.md) | Array processing, spectral estimation, and spatial methods such as MUSIC |
 | [Digital Signal Processing](digital-signal-processing/README.md) | Discrete-time signals and systems, transforms, sampling, and digital filters |
 | [Electrophysiology](electrophysiology/README.md) | Electrical activity of biological systems and its measurement, including EEG and ECG |
 | [Neural Networks](neural-networks/README.md) | Perceptrons, multilayer networks, training, and common architectures |
