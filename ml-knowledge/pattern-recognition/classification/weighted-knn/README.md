@@ -50,7 +50,7 @@ If a query exactly matches one or more selected training observations (`d_(r)=0`
 
 $$S_c(x) = \frac{\sum_{r=1}^{k} w_r\,\mathbb{1}[y_{(r)}=c]}{\sum_{r=1}^{k} w_r}.$$
 
-The name WKNN can also refer broadly to any weighted neighbor vote. The optional Gaussian rule is $w_r = \exp\!\left(-\tfrac{1}{2}(d_{(r)}/\sigma)^2\right)$, where $\sigma > 0$ controls how quickly influence falls with distance. Select $\sigma$ on validation data.
+The name WKNN can also refer broadly to any weighted neighbor vote. The optional Gaussian rule is $w_r = \exp\left(-\tfrac{1}{2}(d_{(r)}/\sigma)^2\right)$, where $\sigma > 0$ controls how quickly influence falls with distance. Select $\sigma$ on validation data.
 
 ### DWKNN: Dudani linear distance weighting
 
