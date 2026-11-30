@@ -46,7 +46,7 @@ For continuous feature $j$, class $k$ has mean $\mu_{kj}$ and variance $\sigma^2
 
 $$
 p(x_j\mid C_k)=\frac{1}{\sqrt{2\pi\sigma^2_{kj}}}
-\exp\!\left[-\frac{(x_j-\mu_{kj})^2}{2\sigma^2_{kj}}\right].
+\exp\left[-\frac{(x_j-\mu_{kj})^2}{2\sigma^2_{kj}}\right].
 $$
 
 Estimate means and variances per class-feature pair. A variance floor or smoothing parameter prevents near-zero variance from dominating scores. Use for continuous features whose within-class marginal distributions are roughly bell-shaped.
