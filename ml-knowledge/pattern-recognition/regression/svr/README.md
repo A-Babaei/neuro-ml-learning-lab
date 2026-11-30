@@ -26,7 +26,7 @@ $$
 The corresponding epsilon-insensitive loss is
 
 $$
-L_\epsilon(y,f)=\max\!\left(0,\lvert y-f\rvert-\epsilon\right).
+L_\epsilon(y,f)=\max\left(0,\lvert y-f\rvert-\epsilon\right).
 $$
 
 Let $\alpha_i^+$ and $\alpha_i^-$ be the dual coefficients for the upper and lower tube constraints. With kernel matrix $K_{ij}=K(x_i,x_j)$, the dual problem is:
@@ -34,9 +34,9 @@ Let $\alpha_i^+$ and $\alpha_i^-$ be the dual coefficients for the upper and low
 $$
 \begin{aligned}
 \max_{\alpha^+,\alpha^-}\quad
-&-\frac{1}{2}(\alpha^+-\alpha^-)^\top K(\alpha^+-\alpha^-)
--\epsilon\mathbf{1}^\top(\alpha^++\alpha^-)
-+y^\top(\alpha^+-\alpha^-)\\
+&-\frac{1}{2}(\alpha^+-\alpha^-)^\top K(\alpha^+-\alpha^-)\\
+&-\epsilon\mathbf{1}^\top(\alpha^++\alpha^-)\\
+&+y^\top(\alpha^+-\alpha^-)\\
 \text{subject to}\quad
 &\mathbf{1}^\top(\alpha^+-\alpha^-)=0,\\
 &0\le\alpha_i^+,\alpha_i^-\le C.
