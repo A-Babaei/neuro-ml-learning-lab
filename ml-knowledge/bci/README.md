@@ -5,6 +5,8 @@ This category collects course work and reproducible implementations for brain–
 ## Current material
 
 - [EEG preprocessing and small Laplacian: HW1](preprocessing/hw1-eeg-preprocessing/README.md) — reviewed analysis of the supplied report and source listing, corrected MATLAB/Python pipelines, data-derived plots, and preserved PDFs.
+- [EEG preprocessing, resampling, and ICA: HW2](preprocessing/hw2-eeg-preprocessing/README.md) — corrected referencing and sampling-rate claims, mathematical notes for extended Infomax/SOBI, and reproducible MATLAB/Python examples.
+- [Motor-imagery features and classification: HW3](classification/hw3-motor-imagery/README.md) — trial-wise preprocessing, leakage-aware SVM/KNN/CSP/FBCSP baselines, analysis of supplied scripts/results, and corrected plots.
 
 ## Working principles
 

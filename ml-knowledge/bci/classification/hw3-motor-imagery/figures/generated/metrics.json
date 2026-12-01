@@ -1,0 +1,133 @@
+{
+  "dataset": "BCI Competition IV Dataset 1b",
+  "sampling_rate_hz": 100.0,
+  "epoch_seconds": 4.0,
+  "epochs_used": 200,
+  "class_counts": {
+    "-1": 100,
+    "1": 100
+  },
+  "channels": [
+    "C5",
+    "C3",
+    "C1",
+    "Cz",
+    "C2",
+    "C4",
+    "C6"
+  ],
+  "folds": 5,
+  "seed": 42,
+  "metrics": {
+    "Variance + kurtosis + SVM": {
+      "mean_accuracy": 0.48,
+      "std_accuracy": 0.02091650066335189,
+      "fold_accuracy": [
+        0.475,
+        0.5,
+        0.5,
+        0.45,
+        0.475
+      ]
+    },
+    "Variance + kurtosis + KNN": {
+      "mean_accuracy": 0.525,
+      "std_accuracy": 0.055901699437494734,
+      "fold_accuracy": [
+        0.525,
+        0.5,
+        0.45,
+        0.55,
+        0.6
+      ]
+    },
+    "Band power + SVM": {
+      "mean_accuracy": 0.575,
+      "std_accuracy": 0.05863019699779287,
+      "fold_accuracy": [
+        0.475,
+        0.6,
+        0.575,
+        0.6,
+        0.625
+      ]
+    },
+    "Band power + KNN": {
+      "mean_accuracy": 0.43999999999999995,
+      "std_accuracy": 0.057554322166106696,
+      "fold_accuracy": [
+        0.45,
+        0.5,
+        0.475,
+        0.425,
+        0.35
+      ]
+    },
+    "All hand-crafted + SVM": {
+      "mean_accuracy": 0.5650000000000001,
+      "std_accuracy": 0.06274950199005568,
+      "fold_accuracy": [
+        0.475,
+        0.65,
+        0.575,
+        0.55,
+        0.575
+      ]
+    },
+    "All hand-crafted + KNN": {
+      "mean_accuracy": 0.45999999999999996,
+      "std_accuracy": 0.11537980759214325,
+      "fold_accuracy": [
+        0.3,
+        0.6,
+        0.4,
+        0.475,
+        0.525
+      ]
+    },
+    "CSP + SVM": {
+      "mean_accuracy": 0.7300000000000001,
+      "std_accuracy": 0.06471089552772391,
+      "fold_accuracy": [
+        0.75,
+        0.65,
+        0.725,
+        0.825,
+        0.7
+      ]
+    },
+    "CSP + KNN": {
+      "mean_accuracy": 0.69,
+      "std_accuracy": 0.09617692030835674,
+      "fold_accuracy": [
+        0.675,
+        0.575,
+        0.8,
+        0.775,
+        0.625
+      ]
+    },
+    "FBCSP + SVM": {
+      "mean_accuracy": 0.675,
+      "std_accuracy": 0.0790569415042095,
+      "fold_accuracy": [
+        0.625,
+        0.725,
+        0.675,
+        0.775,
+        0.575
+      ]
+    },
+    "FBCSP + KNN": {
+      "mean_accuracy": 0.595,
+      "std_accuracy": 0.09253377761660873,
+      "fold_accuracy": [
+        0.525,
+        0.65,
+        0.625,
+        0.7,
+        0.475
+      ]
+    }
+  }
+}
