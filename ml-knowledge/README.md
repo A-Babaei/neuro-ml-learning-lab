@@ -11,6 +11,7 @@ A personal, growing repository of concepts, course notes, worked examples, code,
 | [Signal Processing](signal-processing/README.md) | Array processing, spectral estimation, and spatial methods such as MUSIC |
 | [Digital Signal Processing](digital-signal-processing/README.md) | Discrete-time signals and systems, transforms, sampling, and digital filters |
 | [Electrophysiology](electrophysiology/README.md) | Electrical activity and measurement, including the [Hodgkin–Huxley model](electrophysiology/hodgkin-huxley/README.md) |
+| [Brain–Computer Interfaces](bci/README.md) | EEG-based interfaces, signal preparation, feature extraction, spatial filtering, and evaluation |
 | [Neural Networks](neural-networks/README.md) | [Multilayer perceptron](neural-networks/multilayer-perceptron/README.md), activations, backpropagation, and training practice |
 | [Deep Learning](deep-learning/README.md) | Deep architectures, optimization, regularization, and practical workflows |
 | [Independent Component Analysis](independent-component-analysis/README.md) | ICA assumptions, algorithms, diagnostics, and applications |
