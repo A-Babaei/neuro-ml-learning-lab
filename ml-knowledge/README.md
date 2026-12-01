@@ -11,7 +11,7 @@ A personal, growing repository of concepts, course notes, worked examples, code,
 | [Signal Processing](signal-processing/README.md) | Array processing, spectral estimation, and spatial methods such as MUSIC |
 | [Digital Signal Processing](digital-signal-processing/README.md) | Discrete-time signals and systems, transforms, sampling, and digital filters |
 | [Electrophysiology](electrophysiology/README.md) | Electrical activity of biological systems and its measurement, including EEG and ECG |
-| [Neural Networks](neural-networks/README.md) | Perceptrons, multilayer networks, training, and common architectures |
+| [Neural Networks](neural-networks/README.md) | [Multilayer perceptron](neural-networks/multilayer-perceptron/README.md), activations, backpropagation, and training practice |
 | [Deep Learning](deep-learning/README.md) | Deep architectures, optimization, regularization, and practical workflows |
 | [Independent Component Analysis](independent-component-analysis/README.md) | ICA assumptions, algorithms, diagnostics, and applications |
 | [Blind Source Separation](blind-source-separation/README.md) | Recovering latent sources from mixtures, including ICA-based approaches |
