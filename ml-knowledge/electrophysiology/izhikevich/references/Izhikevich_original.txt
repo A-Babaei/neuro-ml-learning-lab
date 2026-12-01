@@ -1,0 +1,72 @@
+## Izhikevich Neuronal Model
+
+The Izhikevich model is a simplified, computationally efficient model of neuronal activity that captures a wide range of neuronal behaviors while
+ being significantly faster to simulate than more complex models like the Hodgkin-Huxley model. 
+
+**Mathematical Formulation:**
+
+The Izhikevich model is defined by two differential equations:
+
+1. **Membrane Potential Dynamics:**
+   ```
+   dv/dt = 0.04*v^2 + 5*v + 140 - u + I 
+   ```
+   where:
+     * `v` represents the membrane potential (in mV).
+     * `u` represents the membrane recovery variable (in mV).
+     * `I` represents the applied current (in pA).
+
+2. **Recovery Variable Dynamics:**
+   ```
+   du/dt = a*(b*v - u)
+   ```
+   where:
+     * `a`, `b` are parameters that control the rate of recovery of the membrane potential.
+
+**Reset Condition:**
+
+When the membrane potential `v` reaches a threshold value (typically 30 mV), it is reset to a value `c` and the recovery variable `u` is increased by `d`. 
+
+```
+if v >= 30 mV:
+   v = c
+   u = u + d 
+```
+
+**Parameters:**
+
+The model parameters (`a`, `b`, `c`, `d`) determine the firing characteristics of the neuron.
+ Different combinations of these parameters can lead to various firing patterns, including:
+
+* **Regular spiking:**  (e.g., a=0.02, b=0.2, c=-65, d=8)
+* **Intrinsically bursting:** (e.g., a=0.02, b=0.2, c=-55, d=4)
+* **Chattering:** (e.g., a=0.02, b=0.2, c=-50, d=2)
+* **Fast spiking:** (e.g., a=0.1, b=0.2, c=-65, d=2)
+
+
+**Applications:**
+
+The Izhikevich model has found wide applications in various fields, including:
+
+* **Neural network simulations:** Due to its computational efficiency, it can be used to simulate large-scale neural networks.
+* **Modeling brain rhythms:** It can reproduce various brain rhythms, such as alpha, beta, and gamma oscillations.
+* **Studying epilepsy:** It can be used to investigate the mechanisms underlying epileptic seizures.
+* **Neuromorphic engineering:** It can be implemented in hardware to build neuromorphic chips that mimic biological neural networks.
+
+
+**Advantages over Hodgkin-Huxley Model:**
+
+The Izhikevich model offers several advantages over the Hodgkin-Huxley model:
+
+* **Computational efficiency:** It is significantly faster to simulate than the Hodgkin-Huxley model, making it suitable for large-scale network simulations.
+* **Simpler parameter space:** It has fewer parameters than the Hodgkin-Huxley model, making it easier to understand and interpret.
+* **Ability to capture diverse firing patterns:** It can reproduce a wide range of neuronal firing patterns with appropriate parameter settings.
+* **Flexibility:** It can be easily modified to incorporate different ionic currents and synaptic inputs.
+
+
+**In summary:**
+
+The Izhikevich model is a powerful and versatile tool for studying neuronal dynamics.
+ Its simplicity, computational efficiency, and ability to capture diverse firing patterns make it a popular choice for researchers 
+and engineers working in various fields related to neuroscience and neural computation. While it lacks the biophysical detail of the Hodgkin-Huxley model,
+ it provides a good compromise between biological realism and computational tractability.
