@@ -10,7 +10,7 @@ A personal, growing repository of concepts, course notes, worked examples, code,
 | [Biomedical Signal Processing](biomedical-signal-processing/README.md) | Acquisition, filtering, artifacts, analysis, and interpretation of physiological signals |
 | [Signal Processing](signal-processing/README.md) | Array processing, spectral estimation, and spatial methods such as MUSIC |
 | [Digital Signal Processing](digital-signal-processing/README.md) | Discrete-time signals and systems, transforms, sampling, and digital filters |
-| [Electrophysiology](electrophysiology/README.md) | Electrical activity of biological systems and its measurement, including EEG and ECG |
+| [Electrophysiology](electrophysiology/README.md) | Electrical activity and measurement, including the [Hodgkin–Huxley model](electrophysiology/hodgkin-huxley/README.md) |
 | [Neural Networks](neural-networks/README.md) | [Multilayer perceptron](neural-networks/multilayer-perceptron/README.md), activations, backpropagation, and training practice |
 | [Deep Learning](deep-learning/README.md) | Deep architectures, optimization, regularization, and practical workflows |
 | [Independent Component Analysis](independent-component-analysis/README.md) | ICA assumptions, algorithms, diagnostics, and applications |

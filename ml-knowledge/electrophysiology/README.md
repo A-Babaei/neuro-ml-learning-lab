@@ -1,38 +1,13 @@
 # Electrophysiology
 
-The study and measurement of electrical activity in cells, tissues, organs, and nervous systems.
+Electrophysiology studies the electrical properties of biological cells and tissues and the methods used to record them.
 
-## Core subjects
+## Topics and models
 
-- membrane potentials and action potentials
-- electrodes and reference choices
-- volume conduction
+- [Hodgkin–Huxley model](hodgkin-huxley/README.md): conductance-based single-compartment action-potential model, with the equations, corrected MATLAB/Python implementations, and simulation figures.
+- Membrane potentials, action potentials, and ion-channel dynamics
+- Electrode placement, references, and acquisition settings
 - EEG, ECG, EMG, and invasive recordings
-- acquisition chains
-- artifacts
-- signal interpretation
-- ethics and privacy.
+- Artifacts, signal interpretation, and physiological context
 
-## Questions to explore
-
-What physical source and measurement setup could produce the observed waveform? Which conclusions are supported by the recording?
-
-## Practical notes
-
-Record modality, sensor placement, reference, units, acquisition settings, and context. Keep physiological interpretation separate from signal-processing assumptions.
-
-## Connections
-
-Provides the measurement and physiological context for biomedical signal processing. DSP and machine learning methods must respect how the signals were acquired.
-
-## Contents
-
-- [Notes](notes/)
-- [Examples](examples/)
-- [Code](code/)
-- [Exercises](exercises/)
-- Add references in a eferences.md file as the topic grows.
-
-## References to add
-
-Record course materials and reliable books, papers, or documentation here. Include enough detail to find each source again.
+For each recording or simulation, record units, preparation, conditions, and parameter choices. Keep mechanistic model predictions distinct from conclusions about measured physiological data.
