@@ -13,22 +13,29 @@ This section presents a reproducible single-neuron implementation of the reduced
 
 ## Model and equations
 
-The model has a membrane-voltage-like state `v` and a recovery state `u`:
+The model has a membrane-voltage-like state `v(t)` and a recovery state `u(t)`. Their continuous-time dynamics are
 
-\[
+$$
 \begin{aligned}
-\frac{dv}{dt} &= 0.04v^2 + 5v + 140 - u + I,\\
-\frac{du}{dt} &= a(bv-u).
+\frac{dv}{dt} &= 0.04v^2 + 5v + 140 - u + I(t),\\[4pt]
+\frac{du}{dt} &= a\bigl(bv-u\bigr).
 \end{aligned}
-\]
+$$
 
-When the voltage reaches the spike cutoff, the state is reset:
+Here, the overdot-free derivatives are with respect to time `t` (conventionally in milliseconds). When the voltage reaches the spike cutoff, apply the discrete reset:
 
-\[
-\text{if }v\ge 30\;\mathrm{mV}:\qquad v\leftarrow c,\qquad u\leftarrow u+d.
-\]
+$$
+\text{if } v \ge v_{\mathrm{peak}}=30\,\mathrm{mV},
+\qquad
+\begin{cases}
+v \leftarrow c,\\
+u \leftarrow u+d.
+\end{cases}
+$$
 
-Here `a` sets the recovery time scale; `b` describes coupling between voltage and recovery; `c` is the post-spike voltage reset; and `d` is the recovery increment after a spike. `I` is an externally supplied model drive. Although time is conventionally given in ms and voltage uses an mV-like scale, the input is not automatically a calibrated pA current. Its physical units depend on the chosen model scaling.
+The reset is part of the model definition: the differential equations describe the trajectory between spikes, while the threshold condition and reset describe the spike event. The model does not resolve the action-potential upstroke and downstroke.
+
+Here `a` sets the recovery time scale; `b` describes coupling between voltage and recovery; `c` is the post-spike voltage reset; and `d` is the recovery increment after a spike. `I(t)` is an externally supplied model drive. Although time is conventionally given in ms and voltage uses an mV-like scale, the input is not automatically a calibrated pA current. Its physical units depend on the chosen model scaling. The numerical coefficients in the voltage equation assume the standard model scaling, so changing units requires transforming the coefficients as well.
 
 The spike cutoff is a numerical event rule, not a resolved action-potential waveform. The model is phenomenological and computationally compact; `u` summarizes recovery effects and is not an explicit potassium channel gate. It does not by itself represent dendrites, spatial propagation, synapses, or ion-channel currents in the Hodgkinâ€“Huxley sense.
 
@@ -84,3 +91,4 @@ The model equations and canonical integration example follow E. M. Izhikevich, â
 ## License and attribution
 
 The original files are retained as user-provided study materials. The new implementation and explanatory text are provided for educational use; see the repository-level license and file attribution notices before reuse.
+
